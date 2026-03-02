@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jojomia | 30 Günlük Dijital Pazarlama & Sosyal Medya Planı</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --joj-sage: #8b9a7d;
+            --joj-sand: #d4c4b0;
+            --joj-clay: #a67c52;
+            --joj-cream: #f5f1e8;
+            --joj-charcoal: #2d2d2d;
+            --joj-white: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--joj-cream);
+            color: var(--joj-charcoal);
+            line-height: 1.8;
+            font-weight: 300;
+            font-size: 15px;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        h1, h2, h3, h4, h5 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            color: var(--joj-charcoal);
+            line-height: 1.2;
+        }
+        .page {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--joj-white);
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .page::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(ellipse at top, rgba(139,154,125,0.08) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        /* HERO */
+        .hero {
+            padding: 55px 50px 50px;
+            text-align: center;
+            position: relative;
+            border-bottom: 3px solid var(--joj-sage);
+            background: linear-gradient(135deg, #b3c6ab 0%, #99a68f 100%);
+            color: var(--joj-white);
+            flex-shrink: 0;
+        }
+        .hero-logo-wrapper {
+            margin: 0 auto 20px;
+            max-width: 220px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.2s;
+        }
+        .hero-logo-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-height: 80px;
+            object-fit: contain;
+        }
+        .hero-logo-fallback {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 400;
+            letter-spacing: 8px;
+            color: var(--joj-white);
+            text-transform: uppercase;
+            padding: 20px;
+            background: rgba(139,154,125,0.3);
+            border-radius: 2px;
+            display: none;
+        }
+        .hero-logo-sub {
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            color: rgba(255,255,255,0.85);
+            margin-top: 8px;
+            text-transform: uppercase;
+            display: block;
+        }
+        /* SLOGAN STYLES */
+        .hero-slogan {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #ffffff;
+            margin: 12px auto 20px;
+            max-width: 500px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 1s;
+            line-height: 1.4;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+        .hero h1 {
+            font-size: 1.85rem;
+            margin-bottom: 14px;
+            letter-spacing: -0.5px;
+            opacity: 0;
+            color: var(--joj-white);
+            animation: fadeInUp 0.8s ease forwards 0.4s;
+            display: block;
+        }
+        .hero-subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 0.98rem;
+            font-weight: 300;
+            max-width: 680px;
+            margin: 0 auto 28px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.6s;
+            display: block;
+        }
+        .hero-tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--joj-sand);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.8s;
+            display: block;
+        }
+        /* CONTENT */
+        .content { 
+            padding: 0 50px 60px;
+            flex: 1;
+            width: 100%;
+        }
+        .section {
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+        .section.visible { opacity: 1; transform: translateY(0); }
+        .section-title {
+            font-size: 1.65rem;
+            margin-bottom: 26px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid var(--joj-sage);
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 45px;
+            height: 2px;
+            background: var(--joj-sage);
+        }
+        /* WEEKLY GRID */
+        .weekly-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .week-card {
+            background: rgba(139,154,125,0.07);
+            padding: 22px 20px;
+            border-radius: 2px;
+            border-left: 4px solid var(--joj-sage);
+        }
+        .week-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(139,154,125,0.25);
+        }
+        .week-number {
+            width: 34px;
+            height: 34px;
+            background: var(--joj-sage);
+            color: var(--joj-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        .week-title {
+            font-weight: 600;
+            color: var(--joj-charcoal);
+            font-size: 1.08rem;
+        }
+        .task-list {
+            list-style: none;
+        }
+        .task-list li {
+            padding: 6px 0 6px 24px;
+            position: relative;
+            font-size: 0.92rem;
+            color: var(--joj-charcoal);
+        }
+        .task-list li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--joj-sage);
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+        .task-list li.ad-task::before { content: '📊'; }
+        .task-list li.social-task::before { content: '📱'; }
+        .task-list li.photo-task::before { content: '📸'; }
+        .task-list li.design-task::before { content: '🎨'; }
+        .task-list li.ai-task::before { content: '🤖'; }
+        /* CHANNEL SPLIT */
+        .channel-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 24px;
+        }
+        .channel-card {
+            background: rgba(139,154,125,0.06);
+            padding: 22px 20px;
+            border-radius: 2px;
+            border-top: 3px solid var(--joj-sage);
+        }
+        .channel-title {
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--joj-charcoal);
+            font-size: 1.08rem;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+        .channel-title::before {
+            content: '';
+            width: 22px;
+            height: 2px;
+            background: var(--joj-sage);
+            display: inline-block;
+        }
+        .channel-list {
+            list-style: none;
+        }
+        .channel-list li {
+            padding: 7px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            font-size: 0.92rem;
+            color: var(--joj-charcoal);
+        }
+        .channel-list li:last-child { border-bottom: none; }
+        /* SOCIAL ICONS */
+        .social-icon {
+            width: 20px;
+            height: 20px;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 9px;
+        }
+        /* KPI CARDS */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+            margin-top: 22px;
+        }
+        .kpi-box {
+            background: rgba(139,154,125,0.09);
+            padding: 18px 14px;
+            border-radius: 2px;
+            border-left: 3px solid var(--joj-sage);
+            text-align: center;
+        }
+        .kpi-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: var(--joj-charcoal);
+            display: block;
+            margin-bottom: 5px;
+        }
+        .kpi-label {
+            font-size: 0.75rem;
+            color: var(--joj-charcoal);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        /* JOJOMIA VALUES */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-top: 20px;
+        }
+        .value-card {
+            text-align: center;
+            padding: 20px 16px;
+            background: rgba(139,154,125,0.07);
+            border-radius: 2px;
+            border-top: 3px solid var(--joj-sage);
+        }
+        .value-icon {
+            font-size: 1.5rem;
+            color: var(--joj-sage);
+            margin-bottom: 12px;
+            display: block;
+        }
+        .value-name {
+            font-weight: 600;
+            color: var(--joj-charcoal);
+            margin-bottom: 8px;
+            font-size: 0.98rem;
+        }
+        .value-desc {
+            font-size: 0.82rem;
+            color: var(--joj-charcoal);
+            line-height: 1.5;
+        }
+        /* WORKFLOW BOX */
+        .workflow-box {
+            background: rgba(139,154,125,0.08);
+            padding: 24px;
+            border-radius: 2px;
+            margin: 22px 0;
+            border-left: 4px solid var(--joj-sage);
+        }
+        .workflow-title {
+            font-weight: 600;
+            margin-bottom: 18px;
+            color: var(--joj-charcoal);
+            font-size: 1.08rem;
+        }
+        .workflow-steps {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+        .workflow-step {
+            flex: 1;
+            min-width: 140px;
+            padding: 16px 12px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 2px;
+            text-align: center;
+            border: 1px solid rgba(139,154,125,0.25);
+            white-space: nowrap;
+        }
+        .workflow-step h5 {
+            font-size: 0.88rem;
+            margin-bottom: 6px;
+            color: var(--joj-charcoal);
+            font-weight: 600;
+        }
+        .workflow-step p {
+            font-size: 0.78rem;
+            color: var(--joj-charcoal);
+        }
+        .workflow-arrow {
+            font-size: 1.25rem;
+            color: var(--joj-sage);
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        /* PRINCIPLES GRID */
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 20px;
+        }
+        .principle-card {
+            background: rgba(139,154,125,0.07);
+            padding: 20px;
+            border-radius: 2px;
+            border-top: 3px solid var(--joj-sage);
+        }
+        .principle-title {
+            font-weight: 600;
+            margin-bottom: 9px;
+            color: var(--joj-charcoal);
+            font-size: 0.98rem;
+        }
+        .principle-desc {
+            font-size: 0.87rem;
+            color: var(--joj-charcoal);
+            line-height: 1.55;
+        }
+        /* VIDEO SECTION - FIXED */
+        .video-section {
+            background: linear-gradient(to bottom, transparent, rgba(139,154,125,0.07));
+            padding: 38px 30px;
+            border-radius: 2px;
+            margin: 50px 0 30px;
+            text-align: center;
+        }
+        .video-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            margin-bottom: 22px;
+            color: var(--joj-charcoal);
+        }
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 405px;
+            margin: 0 auto;
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--joj-sage);
+            aspect-ratio: 9/16;
+        }
+        .video-container video {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: contain;
+            background: #000;
+        }
+        @supports not (aspect-ratio: 9/16) {
+            .video-container {
+                padding-bottom: 177.78%;
+                height: 0;
+            }
+        }
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 28px 24px;
+            background: var(--joj-sage);
+            color: rgba(255,255,255,0.9);
+            font-size: 0.92rem;
+            margin-top: auto;
+            flex-shrink: 0;
+            width: 100%;
+        }
+        .footer a {
+            color: var(--joj-white);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        /* CLOSING */
+        .closing {
+            text-align: center;
+            padding: 45px 20px 32px;
+            background: linear-gradient(to bottom, transparent, rgba(139,154,125,0.07));
+            border-radius: 2px;
+            margin-top: 32px;
+        }
+        .closing-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-style: italic;
+            color: var(--joj-charcoal);
+            margin-bottom: 26px;
+            line-height: 1.5;
+        }
+        .closing-signature {
+            font-size: 0.98rem;
+            margin-top: 26px;
+            line-height: 2.3;
+        }
+        .closing-signature strong {
+            color: var(--joj-charcoal);
+            font-weight: 600;
+            font-size: 1.02rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .closing-signature strong:hover {
+            color: var(--joj-sage);
+        }
+        .closing-signature em {
+            color: var(--joj-charcoal);
+            font-style: italic;
+        }
+        /* HIDDEN SECTION */
+        .hidden-section {
+            display: none;
+            padding: 50px 55px;
+            background: rgba(139,154,125,0.12);
+            border-top: 3px solid var(--joj-sage);
+            margin-top: 40px;
+            animation: slideDown 0.6s ease forwards;
+        }
+        .hidden-section.active {
+            display: block;
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); max-height: 0; }
+            to { opacity: 1; transform: translateY(0); max-height: 5000px; }
+        }
+        .hidden-title {
+            font-size: 1.55rem;
+            margin-bottom: 24px;
+            color: var(--joj-charcoal);
+            text-align: center;
+        }
+        .hidden-content-box {
+            background: rgba(255,255,255,0.85);
+            padding: 28px;
+            border-radius: 2px;
+            margin: 24px 0;
+            border-left: 4px solid var(--joj-sage);
+        }
+        .hidden-content-title {
+            font-weight: 600;
+            margin-bottom: 18px;
+            color: var(--joj-charcoal);
+            font-size: 1.15rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .hidden-content-title::after {
+            content: '▼';
+            font-size: 0.9rem;
+            transition: transform 0.3s ease;
+            color: var(--joj-sage);
+        }
+        .hidden-content-title.active::after {
+            transform: rotate(180deg);
+        }
+        .hidden-list {
+            list-style: none;
+        }
+        .hidden-list li {
+            padding: 10px 0 10px 24px;
+            position: relative;
+            font-size: 0.92rem;
+            color: var(--joj-charcoal);
+            line-height: 1.6;
+        }
+        .hidden-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--joj-sage);
+            font-weight: bold;
+        }
+        .hidden-list li strong {
+            color: var(--joj-charcoal);
+        }
+        .scene-detail {
+            display: block;
+            margin-top: 6px;
+            padding-left: 18px;
+            font-size: 0.88rem;
+            color: var(--joj-charcoal);
+        }
+        .scene-detail span {
+            display: inline-block;
+            margin-right: 12px;
+            font-size: 0.85rem;
+        }
+        .scene-detail span::before {
+            content: '•';
+            color: var(--joj-sage);
+            margin-right: 4px;
+        }
+        .hidden-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 22px;
+        }
+        .hidden-card {
+            background: rgba(255,255,255,0.7);
+            padding: 22px;
+            border-radius: 2px;
+            border: 1px solid rgba(139,154,125,0.25);
+        }
+        .hidden-card h5 {
+            font-size: 1rem;
+            margin-bottom: 12px;
+            color: var(--joj-charcoal);
+            font-weight: 600;
+        }
+        .hidden-card p {
+            font-size: 0.88rem;
+            color: var(--joj-charcoal);
+            line-height: 1.6;
+        }
+        .video-embed {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+        .video-embed .video-container {
+            max-width: 405px;
+        }
+        /* EXTRA HIDDEN SECTION */
+        .extra-hidden {
+            display: none;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px dashed var(--joj-sage);
+            animation: slideDown 0.5s ease forwards;
+            position: relative;
+            width: 100%;
+            height: auto !important;
+            min-height: auto !important;
+        }
+        .extra-hidden.active {
+            display: block;
+            height: auto !important;
+        }
+        /* PRINT */
+        @media print {
+            body { background: var(--joj-white); }
+            .page { box-shadow: none; max-width: 100%; }
+            .hero { padding: 45px 45px 35px; }
+            .content { padding: 0 45px 35px; }
+            .hidden-section, .extra-hidden { display: none !important; }
+            .week-card, .channel-card, .value-card { break-inside: avoid; }
+            .video-container { display: none; }
+        }
+        @media (max-width: 768px) {
+            .hero, .content { padding-left: 28px; padding-right: 28px; }
+            .hero h1 { font-size: 1.75rem; }
+            .hero-logo-wrapper { max-width: 180px; }
+            .hero-slogan { font-size: 1.1rem; }
+            .section-title { font-size: 1.45rem; }
+            .weekly-grid { grid-template-columns: 1fr; }
+            .channel-section { grid-template-columns: 1fr; }
+            .kpi-row { grid-template-columns: repeat(2, 1fr); }
+            .values-grid { grid-template-columns: 1fr 1fr; }
+            .workflow-steps { 
+                flex-direction: column; 
+                align-items: stretch;
+            }
+            .workflow-arrow { 
+                transform: rotate(90deg);
+                margin: 8px 0;
+            }
+            .principles-grid { grid-template-columns: 1fr; }
+            .hidden-grid { grid-template-columns: 1fr; }
+            .video-container { max-width: 100%; }
+        }
+        @media (max-width: 480px) {
+            .kpi-row { grid-template-columns: 1fr; }
+            .values-grid { grid-template-columns: 1fr; }
+            .hero-slogan { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+    <div class="page">
+        
+        <!-- HERO WITH LOGO + SLOGAN -->
+<!-- HERO WITH TWO LOGOS - DÜZELTİLMİŞ -->
+<header class="hero">
+    <div class="hero-logo-wrapper" style="opacity: 1; margin-bottom: 10px;">
+        <!-- RATEKS LOGO -->
+        <img src="https://rateks.com.tr/assets/front/logo.svg" 
+             alt="Rateks" 
+             class="hero-logo-img"
+             style="width: 100%; max-width: 220px; height: auto; display: block; max-height: 70px; object-fit: contain; margin: 0 auto;"
+             onerror="this.onerror=null; this.style.display='none'; document.getElementById('rateks-fb').style.display='block';">
+        <div id="rateks-fb" class="hero-logo-fallback" style="display: none; font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; letter-spacing: 6px; color: #ffffff; text-transform: uppercase; padding: 12px 20px; background: rgba(139,154,125,0.4); border-radius: 2px; text-align: center; width: fit-content; margin: 0 auto;">RATEKS</div>
+    </div>
+    
+    <!-- JOJOMIA LOGO -->
+    <div class="hero-logo-wrapper" style="opacity: 1; margin: 5px auto 15px;">
+        <img src="https://jojomia.com/cdn/shop/files/jojomia_logo_84301c27-41a5-40be-85d8-76efdae30041.svg?v=1738828313&width=240" 
+             alt="Jojomia" 
+             class="hero-logo-img"
+             style="width: 100%; max-width: 200px; height: auto; display: block; max-height: 60px; object-fit: contain; margin: 0 auto;"
+             onerror="this.onerror=null; this.style.display='none'; document.getElementById('jojomia-fb').style.display='block';">
+        <div id="jojomia-fb" class="hero-logo-fallback" style="display: none; font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 500; letter-spacing: 8px; color: #ffffff; text-transform: uppercase; padding: 10px 20px; background: rgba(139,154,125,0.3); border-radius: 2px; text-align: center; width: fit-content; margin: 0 auto;">JOJOMIA</div>
+    </div>
+    
+    <h1 style="opacity: 1; animation: none; color: #ffffff; font-size: 1.85rem; margin: 0 0 14px; letter-spacing: -0.5px; line-height: 1.2;">
+        30 Günlük Dijital Pazarlama & Sosyal Medya Planı
+    </h1>
+
+</header>
+
+        <!-- CONTENT -->
+        <main class="content">
+            
+            <!-- HAFTALIK PLAN -->
+            <section class="section">
+                <h2 class="section-title">30 Günlük Haftalık Akış</h2>
+                <div class="weekly-grid">
+                    <div class="week-card">
+                        <div class="week-header">
+                            <div class="week-number">1</div>
+                            <h4 class="week-title">Hafta 1: Audit & Strateji</h4>
+                        </div>
+                        <ul class="task-list">
+                            <li class="ad-task">Google Ads & Meta Ads mevcut performans analizi</li>
+                            <li class="social-task">Instagram, Facebook, TikTok içerik audit'i</li>
+                            <li class="design-task">Trendyol mağaza görsel analizi</li>
+                            <li class="ai-task">AI araçları belirleme (Midjourney, Runway, Canva AI)</li>
+                            <li class="photo-task">Fujifilm + Gimbal ekipman kontrolü + test çekimi</li>
+                            <li class="ad-task">ROAS hedefi: 2.5x</li>
+                        </ul>
+                    </div>
+                    <div class="week-card">
+                        <div class="week-header">
+                            <div class="week-number">2</div>
+                            <h4 class="week-title">Hafta 2: Üretim & Çekim</h4>
+                        </div>
+                        <ul class="task-list">
+                            <li class="photo-task">Ürün çekimi (Lonse Linen serisi — 10 ürün)</li>
+                            <li class="photo-task">Lifestyle çekim (ev ortamında, doğal ışık)</li>
+                            <li class="ai-task">AI destekli reklam varyasyonları (5 varyasyon/ürün)</li>
+                            <li class="design-task">Trendyol banner + ürün kartı tasarımı (10 ürün)</li>
+                            <li class="social-task">5 Reels çekimi (kumaş dokusu, paketleme)</li>
+                            <li class="ad-task">Google Shopping kampanya kurulumu</li>
+                        </ul>
+                    </div>
+                    <div class="week-card">
+                        <div class="week-header">
+                            <div class="week-number">3</div>
+                            <h4 class="week-title">Hafta 3: Yayın & Optimizasyon</h4>
+                        </div>
+                        <ul class="task-list">
+                            <li class="social-task">Günlük Story (15-20 story/gün)</li>
+                            <li class="ad-task">Meta Ads A/B test (kreatif + hedef kitle)</li>
+                            <li class="ai-task">AI video kurgu (CapCut + Runway ML)</li>
+                            <li class="design-task">Web sitesi slider + kampanya görselleri</li>
+                            <li class="social-task">Influencer unboxing (1 mikro influencer)</li>
+                            <li class="ad-task">Haftalık ROAS raporu + bütçe optimizasyonu</li>
+                        </ul>
+                    </div>
+                    <div class="week-card">
+                        <div class="week-header">
+                            <div class="week-number">4</div>
+                            <h4 class="week-title">Hafta 4: Ölçüm & Ölçekleme</h4>
+                        </div>
+                        <ul class="task-list">
+                            <li class="ad-task">Ay sonu ROAS analizi (kanal bazlı)</li>
+                            <li class="social-task">En çok etkileşim alan içerik analizi</li>
+                            <li class="design-task">Trendyol mağaza dönüşüm optimizasyonu</li>
+                            <li class="ai-task">AI ile kişiselleştirilmiş reklam kreatifleri</li>
+                            <li class="social-task">Misafir testimonial toplama (UGC kampanyası)</li>
+                            <li class="ad-task">Sonraki ay bütçe + strateji planı</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI KULLANIM POLİTİKASI -->
+            <section class="section">
+                <h2 class="section-title">AI Kullanım Politikası</h2>
+                <div class="workflow-box">
+                    <div class="workflow-title">Ne Zaman AI, Ne Zaman Gerçek Çekim?</div>
+                    <div class="hidden-grid">
+                        <div class="hidden-card" style="border-left: 3px solid var(--joj-sage);">
+                            <h5>✅ AI Kullanılabilir</h5>
+                            <p>• Reklam varyasyonları (A/B test)<br>• Arka plan değiştirme (beyaz fon)<br>• Metin overlay tasarımları<br>• Moodboard & konsept görselleri<br>• Sosyal medya story şablonları</p>
+                        </div>
+                        <div class="hidden-card" style="border-left: 3px solid var(--joj-sage);">
+                            <h5>❌ AI Kullanılamaz</h5>
+                            <p>• Ana ürün görselleri (kumaş dokusu)<br>• Lifestyle çekimler (insan+ürün)<br>• Trendyol ana görselleri<br>• Web sitesi hero görselleri<br>• Müşteri testimonial içerikleri</p>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--joj-charcoal); margin-top: 18px; font-style: italic;">
+                        <strong>Kural:</strong> "Kumaş hissedilmiyorsa, AI kullanma." — Jojomia'nın dokusu, markanın özüdür.
+                    </p>
+                </div>
+            </section>
+
+            <!-- REKLAM PERFORMANS YÖNETİMİ -->
+            <section class="section">
+                <h2 class="section-title">Reklam Performans Yönetimi</h2>
+                <div class="principles-grid">
+                    <div class="principle-card">
+                        <div class="principle-title">📊 ROAS Hedefi</div>
+                        <div class="principle-desc">
+                            <strong>Google Ads:</strong> Min. 4x<br>
+                            <strong>Meta Ads:</strong> Min. 3.5x<br>
+                            <strong>Google Shopping:</strong> Min. 5x<br>
+                            <strong>Retargeting:</strong> Min. 6x
+                        </div>
+                    </div>
+                    <div class="principle-card">
+                        <div class="principle-title">🤖 AI Kullanımı</div>
+                        <div class="principle-desc">
+                            • Midjourney: Reklam varyasyonları<br>
+                            • Runway ML: Video kreatif<br>
+                            • Canva AI: Banner üretimi<br>
+                            • Meta AI: Hedef kitle genişletme
+                        </div>
+                    </div>
+                    <div class="principle-card">
+                        <div class="principle-title">📈 Haftalık Test</div>
+                        <div class="principle-desc">
+                            Pazartesi: Yeni kreatif<br>
+                            Çarşamba: Hedef kitle A/B<br>
+                            Cuma: Bütçe reallocasyon<br>
+                            Pazar: ROAS raporu
+                        </div>
+                    </div>
+                    <div class="principle-card">
+                        <div class="principle-title">🎯 Dönüşüm</div>
+                        <div class="principle-desc">
+                            Meta Pixel + Google Tag Manager<br>
+                            Trendyol UTM takibi<br>
+                            E-posta tıklama oranları<br>
+                            Influencer kodu ile satış
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ÇALIŞMA PRENSİPLERİ -->
+            <section class="section">
+                <h2 class="section-title">Jojomia Çalışma Prensipleri</h2>
+                <div class="principles-grid">
+                    <div class="principle-card">
+                        <div class="principle-title">🌿 Sürdürülebilirlik</div>
+                        <div class="principle-desc">
+                            Her içerikte çevre dostu üretim, doğal hammadde vurgusu. Somut verilerle konuş.
+                        </div>
+                    </div>
+                    <div class="principle-card">
+                        <div class="principle-title">✨ Minimalizm</div>
+                        <div class="principle-desc">
+                            Görsel dil sade, mesaj net. "Az ama öz" felsefesi her karede yansımalı.
+                        </div>
+                    </div>
+                    <div class="principle-card">
+                        <div class="principle-title">🤲 Cilt Dostu</div>
+                        <div class="principle-desc">
+                            Ürün faydası (alerjen-free) + üretim etiği her içerikte vurgulanmalı.
+                        </div>
+                    </div>
+                    <div class="principle-card">
+                        <div class="principle-title">📸 Kusursuz Görsel</div>
+                        <div class="principle-desc">
+                            Fujifilm renk profilleri, doğal ışık, minimal retouch. Kalite görselde hissedilmeli.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- INFLUENCER STRATEJİSİ -->
+            <section class="section">
+                <h2 class="section-title">Influencer Stratejisi</h2>
+                <div class="workflow-box">
+                    <div class="workflow-title">Bütçe: %5 (Toplam Pazarlama Bütçesinden)</div>
+                    <div class="hidden-grid">
+                        <div class="hidden-card">
+                            <h5>🎯 Hedef Kitle</h5>
+                            <p>• Mikro influencer (10K-50K takipçi)<br>• Niş: Ev dekorasyonu, sürdürülebilir yaşam<br>• Coğrafi: Türkiye + Almanya (Türk toplumu)</p>
+                        </div>
+                        <div class="hidden-card">
+                            <h5>💰 Bütçe Dağılımı</h5>
+                            <p>• 1 influencer/ay x ₺7.500 = ₺7.500/ay<br>• İçerik: 1 Reels + 3 Story<br>• Bonus: Satış başına %5 komisyon</p>
+                        </div>
+                        <div class="hidden-card">
+                            <h5>✅ Seçim Kriterleri</h5>
+                            <p>• Engagement rate > %4<br>• Takipçi kalitesi (gerçek hesaplar)<br>• Marka uyumu (sürdürülebilirlik, minimalizm)</p>
+                        </div>
+                        <div class="hidden-card">
+                            <h5>📊 Ölçümleme</h5>
+                            <p>• Erişim + engagement (ilk 48 saat)<br>• Booking kodu kullanımı (dönüşüm)<br>• UGC kalitesi (marka kanallarında kullanım)</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- KANAL BAZLI AKSİYONLAR -->
+            <section class="section">
+                <h2 class="section-title">Kanal Bazlı 30 Günlük Teslimatlar</h2>
+                <div class="channel-section">
+                    <div class="channel-card">
+                        <h4 class="channel-title">
+                            <svg class="social-icon" viewBox="0 0 24 24" fill="#E1306C">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069z"/>
+                            </svg>
+                            Instagram
+                        </h4>
+                        <ul class="channel-list">
+                            <li>12 post + 5 Reels + 80+ Story</li>
+                            <li>Highlight: Ürünler, Kumaş, Sürdürülebilirlik</li>
+                            <li>Live: Ayda 2 (ürün tanıtım, behind scenes)</li>
+                            <li>UGC: Misafir repost (#JojomiaEvim)</li>
+                            <li>Ay sonu: Erişim, engagement, website tık</li>
+                        </ul>
+                    </div>
+                    <div class="channel-card">
+                        <h4 class="channel-title">
+                            <svg class="social-icon" viewBox="0 0 24 24" fill="#1877F2">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                            Facebook
+                        </h4>
+                        <ul class="channel-list">
+                            <li>8 post (Instagram'dan repurpose)</li>
+                            <li>Facebook Ads: 35+ yaş, ev & yaşam</li>
+                            <li>Community: Soru-cevap, yorum yanıtı</li>
+                            <li>Shop: Facebook Shop senkronizasyonu</li>
+                            <li>Ay sonu: Reach, link tık, mağaza ziyareti</li>
+                        </ul>
+                    </div>
+                    <div class="channel-card">
+                        <h4 class="channel-title">
+                            <svg class="social-icon" viewBox="0 0 24 24" fill="#000000">
+                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                            </svg>
+                            Trendyol
+                        </h4>
+                        <ul class="channel-list">
+                            <li>10 ürün kartı görseli (beyaz fon + lifestyle)</li>
+                            <li>Mağaza banner (kampanya dönemleri)</li>
+                            <li>Ürün videosu (15-30 sn, detay)</li>
+                            <li>Trendyol Ads: Ürün bazlı kampanyalar</li>
+                            <li>Ay sonu: Mağaza ziyareti, sepette bırakma</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- KPI -->
+            <section class="section">
+                <h2 class="section-title">30 Gün Sonu Metrikler</h2>
+                <div class="kpi-row">
+                    <div class="kpi-box">
+                        <span class="kpi-value">12+</span>
+                        <span class="kpi-label">Instagram Post</span>
+                    </div>
+                    <div class="kpi-box">
+                        <span class="kpi-value">5+</span>
+                        <span class="kpi-label">Reels Video</span>
+                    </div>
+                    <div class="kpi-box">
+                        <span class="kpi-value">2.5x</span>
+                        <span class="kpi-label">ROAS</span>
+                    </div>
+                    <div class="kpi-box">
+                        <span class="kpi-value">10+</span>
+                        <span class="kpi-label">Trendyol Ürün</span>
+                    </div>
+                    <div class="kpi-box">
+                        <span class="kpi-value">%4+</span>
+                        <span class="kpi-label">Etkileşim</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- JOJOMIA DEĞERLERİ -->
+            <section class="section">
+                <h2 class="section-title">Jojomia Değerleriyle Bütünleşme</h2>
+                <p style="color: var(--joj-charcoal); margin-bottom: 14px; font-size: 0.98rem;">
+                    Tüm içerikler, Jojomia'nın temel değerleriyle uyumlu üretilecektir:
+                </p>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <span class="value-icon">🌿</span>
+                        <h4 class="value-name">Çevre Dostu Üretim</h4>
+                        <p class="value-desc">Sürdürülebilir süreçler, atık azaltma, geri dönüştürülebilir ambalaj</p>
+                    </div>
+                    <div class="value-card">
+                        <span class="value-icon">🌱</span>
+                        <h4 class="value-name">Doğal Hammadde</h4>
+                        <p class="value-desc">Lonse Linen, organik pamuk, cilt dostu lifler</p>
+                    </div>
+                    <div class="value-card">
+                        <span class="value-icon">🤲</span>
+                        <h4 class="value-name">Cilt Dostu Ürünler</h4>
+                        <p class="value-desc">Alerjen-free, hassas ciltlere uygun, kimyasal içermeyen</p>
+                    </div>
+                    <div class="value-card">
+                        <span class="value-icon">⚖️</span>
+                        <h4 class="value-name">Etik Üretim Süreci</h4>
+                        <p class="value-desc">Adil çalışma koşulları, şeffaf tedarik zinciri, 30 yıl deneyim</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BONUS VIDEO -->
+            <section class="section">
+                <div class="video-section">
+                    <h3 class="video-title">Bonus Video</h3>
+                    <div class="video-container">
+                        <video controls preload="metadata" poster="https://via.placeholder.com/405x720/8b9a7d/f5f1e8?text=Jojomia+Brand">
+                            <source src="https://imagine-public.x.ai/imagine-public/share-videos/4208dca2-86a0-4a1d-bfc8-fd68e301c7bb.mp4?cache=1" type="video/mp4">
+                            Tarayıcınız video etiketini desteklemiyor.
+                        </video>
+                    </div>
+                    <p style="font-size: 0.8rem; color: var(--joj-charcoal); margin-top: 12px; font-style: italic;">
+                        <em>Not: Video 9:16 dikey formattadır. Kaynak video farklı en-boy oranındaysa siyah kenarlıklar görünebilir.</em>
+                    </p>
+                </div>
+            </section>
+
+            <!-- CLOSING WITH HIDDEN SECTION TRIGGER -->
+            <section class="closing">
+                <p class="closing-quote">
+                    "Sükunet, özgünlük ve özgürlük; Jojomia'nın varoluş felsefesini oluşturan temel yapı taşlarıdır."<br>
+                    <span style="font-size: 0.95rem; color: var(--joj-charcoal);">Benim rolüm, bu felsefeyi dijital dünyada görsel ve performansla buluşturmak.</span>
+                </p>
+                <div class="closing-signature">
+                    <strong id="erdinc-trigger">Digital Pazarlama & Sosyal Medya Uzman Adayı Erdinç</strong><br>
+                    <em>İstanbul 2026</em>
+                </div>
+            </section>
+
+            <!-- HIDDEN SECTION (EASTER EGG) -->
+            <section class="hidden-section" id="hidden-content">
+                <h3 class="hidden-title">🎯 Tam Yol Haritası: Detaylı Strateji</h3>
+                
+                <!-- YOUTUBE VIDEO -->
+                <div class="hidden-content-box">
+                    <h4 class="hidden-content-title">🎥 Ana Video: "Hammaddeden Son Ürüne: Jojomia Yolculuğu"</h4>
+                    <div class="video-embed">
+                        <div class="video-container">
+                            <video controls preload="metadata" poster="https://via.placeholder.com/405x720/8b9a7d/f5f1e8?text=Jojomia+Production">
+                                <source src="https://imagine-public.x.ai/imagine-public/share-videos/bb57bf87-72a7-4473-8ff1-5ca37c55a141.mp4?cache=1" type="video/mp4">
+                                Tarayıcınız video etiketini desteklemiyor.
+                            </video>
+                        </div>
+                    </div>
+                    <ul class="hidden-list">
+                        <li><strong>Süre:</strong> 9 dakika (net)</li>
+                        <li><strong>Format:</strong> Belgesel tarzı, gerçek çekim</li>
+                        <li><strong>Çekim Formatları:</strong> 16:9 (YouTube), 9:16 (Reels/Shorts), 1:1 (Instagram Feed) — Her formata uygun ölçeklerde çekim</li>
+                        <li><strong>Hedef:</strong> Şeffaflık + kalite + sürdürülebilirlik</li>
+                        <li><strong>CTA:</strong> "Doğayla uyumlu yaşamınıza ilk adımı atın"</li>
+                    </ul>
+                </div>
+
+                <!-- ÜRÜN ÇEKİMİ & REELS DETAY -->
+                <div class="hidden-content-box">
+                    <h4 class="hidden-content-title">📸 Ürün Çekimi & Reels Stratejisi</h4>
+                    <div class="hidden-grid">
+                        <div class="hidden-card">
+                            <h5>🎬 Çekim Akışı</h5>
+                            <p><strong>1. Hazırlık:</strong> Ürün seçimi (10 en çok satan), ışık kurumu, arka plan<br><strong>2. Çekim:</strong> Fujifilm X-T5, 50mm f/1.2 detay, 23mm lifestyle<br><strong>3. Post:</strong> Minimal retouch, doğal renk, ASMR ses</p>
+                        </div>
+                        <div class="hidden-card">
+                            <h5>📱 Reels Formatları</h5>
+                            <p>• Kumaş dokusu ASMR (20 sn)<br>• Lastikli çarşaf nasıl giyilir? (45 sn)<br>• Lonse Linen nedir? (35 sn)<br>• Paketleme anı (25 sn)<br>• Yıkama testi (30 sn)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HAMMADDEDEN SON ÜRÜNE: DETAYLI SENARYO -->
+                <div class="hidden-content-box">
+                    <h4 class="hidden-content-title">🌱 "Hammaddeden Son Ürüne" Detaylı Video Senaryosu</h4>
+                    
+                    <div class="workflow-box" style="margin-top: 18px; background: rgba(255,255,255,0.6);">
+                        <div class="workflow-title">🎬 8 Sahne Detaylı İçerik (Toplam: 9:00 dk)</div>
+                        <ul class="hidden-list">
+                            <li>
+                                <strong>Sahne 1 (0:00-0:45 | 45 sn) — Hammaddenin Kaynağı</strong>
+                                <span class="scene-detail"><strong>Görsel:</strong> Organik pamuk tarlası rüzgarda dalgalanıyor / Lonse Linen lifleri yakın çekim / Çiy damlaları yapraklarda</span>
+                                <span class="scene-detail"><strong>Ses:</strong> Doğa sesleri (kuş, rüzgar) / Hafif piyano müziği giriş</span>
+                                <span class="scene-detail"><strong>Alt Metin/Diyalog:</strong> "Her şey doğada başlar. Toprağın bereketi, güneşin enerjisi, suyun saflığı..."</span>
+                                <span class="scene-detail"><strong>Çekim:</strong> Drone geniş açı + macro lens detay / Altın saat ışığı / Format: 16:9, 9:16, 1:1 için ölçekli</span>
+                            </li>
+                            <li>
+                                <strong>Sahne 2 (0:45-2:00 | 1:15 dk) — İplik & Dokuma</strong>
+                                <span class="scene-detail"><strong>Görsel:</strong> Rateks tesisi dış görünüm / İplik eğirme makineleri çalışıyor / Dokuma tezgahlarında ipliklerin dansı / Usta eller kontrol ediyor</span>
+                                <span class="scene-detail"><strong>Ses:</strong> Makine ritmik sesleri (ASMR) / Usta röportajı (15 sn)</span>
+                                <span class="scene-detail"><strong>Alt Metin/Diyalog:</strong> Usta: "30 yıldır her ilmeği özenle işliyoruz. Bu sadece bir iş değil, bir tutku." / Dış ses: "Rateks tecrübesi, her metre kumaşta hissedilir."</span>
+                                <span class="scene-detail"><strong>Çekim:</strong> Gimbal ile makine takibi / Slow motion iplik hareketi / Format: 16:9, 9:16, 1:1 için ölçekli</span>
+                            </li>
+                            <li>
+                                <strong>Sahne 3 (2:00-3:30 | 1:30 dk) — Kesim & Dikiş</strong>
+                                <span class="scene-detail"><strong>Görsel:</strong> Kalıp çıkarma masası / Laser kesim makinesi hassas çalışma / Dikiş makineleri seri üretim / Kalite kontrol görevlisi dikiş kontrolü</span>
+                                <span class="scene-detail"><strong>Ses:</strong> Dikiş makinesi sesi / Makas sesi / Arka plan müziği tempo artışı</span>
+                                <span class="scene-detail"><strong>Alt Metin/Diyalog:</strong> "Hassasiyet, konforun ilk adımıdır. Her dikiş, sizin rahatınız için atılır."</span>
+                                <span class="scene-detail"><strong>Çekim:</strong> Macro lens dikiş detayı / Overhead (üstten) kesim açısı / Format: 16:9, 9:16, 1:1 için ölçekli</span>
+                            </li>
+                            <li>
+                                <strong>Sahne 4 (3:30-5:00 | 1:30 dk) — Bitim & Paketleme</strong>
+                                <span class="scene-detail"><strong>Görsel:</strong> Ürün son kalite kontrol (büyüteçle inceleme) / Katlama işlemi / Sürdürülebilir ambalaj (geri dönüştürülebilir kutu) / Etiket yapıştırma</span>
+                                <span class="scene-detail"><strong>Ses:</strong> Kağıt hışırtısı (ASMR) / Kutu kapanma sesi / Müzik sakinleşiyor</span>
+                                <span class="scene-detail"><strong>Alt Metin/Diyalog:</strong> "Doğaya saygı, son adımda bile sürer. Ambalajımız, gezegenimizin geleceği için tasarlandı."</span>
+                                <span class="scene-detail"><strong>Çekim:</strong> White background ürün çekimi / Stop motion paketleme / Format: 16:9, 9:16, 1:1 için ölçekli</span>
+                            </li>
+                            <li>
+                                <strong>Sahne 5 (5:00-6:30 | 1:30 dk) — Lifestyle Kullanım</strong>
+                                <span class="scene-detail"><strong>Görsel:</strong> Gerçek yatak odası / Çarşaf serilmiş yatak / Doğal ışık pencereden giriyor / Model yatağa uzanıyor (rahatlama ifadesi)</span>
+                                <span class="scene-detail"><strong>Ses:</strong> Yumuşak kumaş sesi / Nefes sesi (rahatlama) / Müzik duygusal zirve</span>
+                                <span class="scene-detail"><strong>Alt Metin/Diyalog:</strong> "Evinizin konforu, bizim özenimiz. Jojomia ile her gece bir rüya..."</span>
+                                <span class="scene-detail"><strong>Çekim:</strong> Doğal ışık / Handheld (el kamerası) samimi açı / Color grading sıcak tonlar / Format: 16:9, 9:16, 1:1 için ölçekli</span>
+                            </li>
+                            <li>
+                                <strong>Sahne 6 (6:30-7:30 | 1:00 dk) — Müşteri Deneyimi</strong>
+                                <span class="scene-detail"><strong>Görsel:</strong> Gerçek müşteri (izinli) kutu açıyor / İlk temas ifadesi (gülümseme) / Ürünü yatağa seriyor / Ailecek kullanım anı</span>
+                                <span class="scene-detail"><strong>Ses:</strong> Müşteri testimonial (20 sn)</span>
+                                <span class="scene-detail"><strong>Alt Metin/Diyalog:</strong> Müşteri: "İlk dokunuşta farkı hissettim. Çok yumuşak, cildime iyi geliyor. Artık sadece Jojomia kullanıyoruz."</span>
+                                <span class="scene-detail"><strong>Çekim:</strong> Selfie-style samimi açı / Doğal ev ortamı / Format: 16:9, 9:16, 1:1 için ölçekli</span>
+                            </li>
+                            <li>
+                                <strong>Sahne 7 (7:30-8:30 | 1:00 dk) — Sürdürülebilirlik Vurgusu</strong>
+                                <span class="scene-detail"><strong>Görsel:</strong> Geri dönüşüm kutuları / Atık azaltma infografik (animasyon) / Güneş panelleri tesis çatısında / Çalışanlar yeşil alanda</span>
+                                <span class="scene-detail"><strong>Ses:</strong> İlham verici müzik / Dış ses</span>
+                                <span class="scene-detail"><strong>Alt Metin/Diyalog:</strong> Dış ses: "Gelecek nesiller için üretiyoruz. %100 geri dönüştürülebilir ambalaj, %30 su tasarrufu, sıfır atık hedefi."</span>
+                                <span class="scene-detail"><strong>Çekim:</strong> Motion graphics infografik / Drone tesis genel görünüm / Format: 16:9, 9:16, 1:1 için ölçekli</span>
+                            </li>
+                            <li>
+                                <strong>Sahne 8 (8:30-9:00 | 30 sn) — Kapanış & CTA</strong>
+                                <span class="scene-detail"><strong>Görsel:</strong> Jojomia logosu animasyon / QR kod ekranda beliriyor / Shop linki / Ürün koleksiyonu grid görünüm</span>
+                                <span class="scene-detail"><strong>Ses:</strong> Müzik final / Dış ses</span>
+                                <span class="scene-detail"><strong>Alt Metin/Diyalog:</strong> Dış ses: "Doğayla uyumlu yaşamınıza ilk adımı atın. Jojomia — Doğadan evinize, özenle dokunmuş."</span>
+                                <span class="scene-detail"><strong>Çekim:</strong> Logo reveal animasyon / Clean white background / Format: 16:9, 9:16, 1:1 için ölçekli</span>
+                            </li>
+                        </ul>
+                        <p style="font-size: 0.8rem; color: var(--joj-charcoal); margin-top: 12px; font-style: italic; text-align: center;">
+                            <strong>Toplam Süre:</strong> 45sn + 1:15 + 1:30 + 1:30 + 1:30 + 1:00 + 1:00 + 30sn = <strong>9:00 dakika</strong>
+                        </p>
+                    </div>
+
+                    <div class="workflow-box" style="margin-top: 18px; background: rgba(255,255,255,0.6);">
+                        <div class="workflow-title">📱 Platform Bazlı Dağıtım</div>
+                        <ul class="hidden-list">
+                            <li><strong>YouTube (16:9):</strong> 9 dk tam versiyon. SEO: "sürdürülebilir tekstil", "organik ev tekstili", "Türk malı yatak takımı". Playlist: "Üretim Sürecimiz".</li>
+                            <li><strong>Instagram Reels / YouTube Shorts (9:16):</strong> Her sahneden 15-30 sn kesit. 7 Reels serisi: #JojomiaYolculuğu. Trend müzik + ASMR ses.</li>
+                            <li><strong>Instagram Feed (1:1):</strong> En çarpıcı sahnelerden kareler + carousel post. Üretim süreci highlight.</li>
+                            <li><strong>TikTok (9:16):</strong> En dinamik 3 sahne (dokuma, dikiş, paketleme). Challenge: #BenimJojomiaHikayem — kullanıcılar kendi açılım videolarını paylaşır.</li>
+                            <li><strong>LinkedIn (16:9):</strong> "Etik üretim" ve "sürdürülebilirlik" vurgulu 60 sn kesit. Hedef: B2B, kurumsal iş birlikleri.</li>
+                            <li><strong>Web Sitesi:</strong> Video hero section'da (16:9), ürün sayfalarında "Nasıl Üretildi?" sekmesi.</li>
+                        </ul>
+                    </div>
+
+                    <div class="workflow-box" style="margin-top: 18px; background: rgba(255,255,255,0.6);">
+                        <div class="workflow-title">📊 Beklenen Etki & Ölçümleme</div>
+                        <ul class="hidden-list">
+                            <li><strong>Marka Güveni:</strong> Şeffaf üretim süreci → "Bu markaya güvenebilirim" algısı.</li>
+                            <li><strong>Duygusal Bağ:</strong> Usta hikayeleri, doğa görüntüleri → marka sadakati artışı.</li>
+                            <li><strong>SEO & Keşfedilirlik:</strong> "Nasıl üretilir" aramalarında üst sıralar, uzun video watch time.</li>
+                            <li><strong>UGC Teşviki:</strong> #JojomiaYolculuğu etiketi ile müşteri içerikleri, organik erişim.</li>
+                            <li><strong>Ölçümleme:</strong> Watch time (YouTube), Reels tam izlenme oranı, UGC katılım sayısı, "üretim süreci" anahtar kelimesi aramaları.</li>
+                        </ul>
+                    </div>
+
+                    <div class="workflow-box" style="margin-top: 18px; background: rgba(255,255,255,0.6);">
+                        <div class="workflow-title">🎯 Reklam Stratejisi Entegrasyonu</div>
+                        <ul class="hidden-list">
+                            <li><strong>Retargeting:</strong> Videoyu %50 izleyenlere "Ürün sayfası" reklamı.</li>
+                            <li><strong>Lookalike:</strong> Videoyu tamamlayanların benzer kitlelerine genişleme.</li>
+                            <li><strong>Platform Optimizasyonu:</strong> YouTube: uzun video (16:9), Instagram: kısa kesitler (9:16, 1:1), LinkedIn: kurumsal mesaj (16:9).</li>
+                            <li><strong>Bütçe Dağılımı:</strong> %60 video izlenme (farkındalık), %40 dönüşüm (satış).</li>
+                            <li><strong>A/B Test:</strong> "Doğa odaklı" vs. "usta odaklı" thumbnail, hangisi daha çok tık alıyor?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 10 REELS FİKİR (EN ALTTA) -->
+                <div class="hidden-content-box">
+                    <h4 class="hidden-content-title">📱 10 Tekstil-Reels Fikir Başlığı</h4>
+                    <div class="hidden-grid">
+                        <div class="hidden-card">
+                            <h5>1. Kumaş Dokusu ASMR</h5>
+                            <p>Yakın çekim, parmaklar kumaşta, 20 sn, ses odaklı</p>
+                        </div>
+                        <div class="hidden-card">
+                            <h5>2. Lastikli Çarşaf Nasıl Giyilir?</h5>
+                            <p>Pratik tutorial, 45 sn, hızlı kurgu</p>
+                        </div>
+                        <div class="hidden-card">
+                            <h5>3. Lonse Linen Nedir?</h5>
+                            <p>Eğitici, 3 fayda, 35 sn</p>
+                        </div>
+                        <div class="hidden-card">
+                            <h5>4. Üretim Tesisinden Kareler</h5>
+                            <p>30 yıl deneyim, makineler, ustalar, 50 sn</p>
+                        </div>
+                        <div class="hidden-card">
+                            <h5>5. Paketleme Anı</h5>
+                            <p>Sürdürülebilir ambalaj, 25 sn, satisfying</p>
+                        </div>
+                        <div class="hidden-card">
+                            <h5>6. Cilt Testi</h5>
+                            <p>Hassas ciltte alerji testi, dermatolog onayı, 40 sn</p>
+                        </div>
+                        <div class="hidden-card">
+                            <h5>7. Yıkama Sonrası Karşılaştırma</h5>
+                            <p>10 yıkama sonra bile formunu koruyor, 30 sn</p>
+                        </div>
+                        <div class="hidden-card">
+                            <h5>8. Müşteri Unboxing</h5>
+                            <p>Gerçek kutu açılımı, ilk izlenim, 45 sn</p>
+                        </div>
+                        <div class="hidden-card">
+                            <h5>9. Renk Paleti Sunumu</h5>
+                            <p>Doğadan ilham, 6 renk, 28 sn</p>
+                        </div>
+                        <div class="hidden-card">
+                            <h5>10. 30 Yıllık Deneyim</h5>
+                            <p>Usta röportajı, duygusal bağ, 60 sn</p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- FOOTER WITH FIXED RATEKS LINK -->
+        <footer class="footer">
+            <p>
+                <a href="https://www.kariyer.net/is-ilani/denizli-rateks-tekstil-sanayi-ve-ticaret-anonim-sirketi-digital-pazarlama-ve-sosyal-medya-uzmani-4393260" target="_blank" style="color: var(--joj-white);">
+                    Bu plan, Rateks Digital Pazarlama ve Sosyal Medya Uzmanı ilanına istinaden hazırlanmıştır.
+                </a>
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Disable right-click
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        // Disable copy-paste
+        document.addEventListener('copy', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        document.addEventListener('cut', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        document.addEventListener('paste', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        // Disable keyboard shortcuts for copy-paste
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'v' || e.key === 'x' || e.key === 'u' || e.key === 's')) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        // Ensure logo fallback works on load
+        window.addEventListener('load', function() {
+            const logoWrapper = document.querySelector('.hero-logo-wrapper');
+            if (logoWrapper) {
+                logoWrapper.style.opacity = '1';
+            }
+        });
+
+        // Scroll animation for sections
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            sections.forEach(section => observer.observe(section));
+
+            // Hidden section toggle (Erdinç click)
+            const trigger = document.getElementById('erdinc-trigger');
+            const hiddenSection = document.getElementById('hidden-content');
+            
+            if (trigger && hiddenSection) {
+                trigger.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    hiddenSection.classList.toggle('active');
+                    
+                    if (hiddenSection.classList.contains('active')) {
+                        setTimeout(() => {
+                            hiddenSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }, 100);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
